@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Practice Set 2</title>
+</head>
+<body>
+
+    <h2>Student Marks Analysis</h2>
+
+    <script>
+
+        // Write your JavaScript code here
+
+        let students = [{ name: "Ravi", marks: 72 }, { name: "Sara", marks: 35 },
+        { name: "John", marks: 90 }];   
+
+        // Get names of students who passed (marks of 40 or more)
+        let passedStudents = students.filter(student => student.marks >= 40).map(student => student.name);
+        console.log("Students who passed:", passedStudents);
+
+        //class average with reduce.
+        let totalMarks = students.reduce((total, student) => total + student.marks, 0);
+        let averageMarks = totalMarks / students.length;
+        console.log("Class average marks:", averageMarks);
+
+        //a new list sorted by marks, highest first.The original list must stay unchanged
+        let sortedStudents = [...students].sort((a, b) => b.marks - a.marks);
+        console.log("Students sorted by marks (highest first):", sortedStudents);
+
+
+        //a grade to each student without changing the original objects.
+        let gradedStudents = students.map(student => {
+            let grade;
+            if (student.marks >= 90) {
+                grade = 'A';
+            } else if (student.marks >= 80) {
+                grade = 'B';
+            } else if (student.marks >= 70) {
+                grade = 'C';
+            } else if (student.marks >= 60) {
+                grade = 'D';
+            } else if (student.marks >= 50) {
+                grade = 'E';
+            } else {
+                grade = 'F';
+            }
+            return { ...student, grade: grade };
+        });
+        console.log("Students with grades:", gradedStudents);
+
+
+
+
+    </script>
+
+</body>
+</html>
