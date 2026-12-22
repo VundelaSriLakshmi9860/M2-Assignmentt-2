@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet Program</title>
+</head>
+<body>
+
+    <h2>Wallet Management</h2>
+
+    <script>
+        function makeWallet(start) {
+
+            let amount = start;
+
+            return {
+                add: function(x) {
+                    amount = amount + x;
+                },
+
+                spend: function(x) {
+                    if (x > amount) {
+                        console.log("Insufficient balance");
+                    } else {
+                        amount = amount - x;
+                    }
+                },
+
+                balance: function() {
+                    return amount;
+                }
+            };
+        }
+
+        let start = Number(prompt("Enter starting balance:"));
+
+        let wallet = makeWallet(start);
+
+        wallet.add(500);
+        console.log("After adding: " + wallet.balance());
+
+        wallet.spend(200);
+        console.log("After spending: " + wallet.balance());
+
+        wallet.spend(2000);
+        console.log("Final balance: " + wallet.balance());
+
+    </script>
+
+</body>
+</html>
